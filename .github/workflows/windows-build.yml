@@ -1,0 +1,47 @@
+name: Build Windows Portable EXE
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["*.py","requirements.txt",".github/workflows/windows-build.yml"]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          architecture: x64
+          cache: pip
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+      - name: Syntax check
+        run: python -m compileall -q app.py engine.py importer.py launcher.py
+      - name: Build EXE
+        shell: cmd
+        run: pyinstaller --noconfirm --clean --onedir --windowed --name "篮球裁判员智能编排系统" launcher.py --add-data "app.py;." --collect-all streamlit --collect-all ortools --collect-all pandas --collect-all numpy --collect-all openpyxl --collect-all PIL --collect-all pytesseract
+      - name: Add instructions and package
+        shell: pwsh
+        run: |
+          $out = "dist/篮球裁判员智能编排系统"
+          @"
+          双击“篮球裁判员智能编排系统.exe”启动。
+          请保留整个文件夹，不要只复制EXE。
+          数据保存在 %LOCALAPPDATA%\BasketballReferee\data。
+          中文图片OCR需另行安装Tesseract及chi_sim语言包；Excel导入可直接使用。
+          "@ | Set-Content -Encoding UTF8 "$out/使用说明.txt"
+          Compress-Archive -Path "$out/*" -DestinationPath "篮球裁判员智能编排系统_Windows便携版.zip" -Force
+      - uses: actions/upload-artifact@v4
+        with:
+          name: basketball-referee-windows-portable
+          path: |
+            dist/篮球裁判员智能编排系统/
+            篮球裁判员智能编排系统_Windows便携版.zip
+          if-no-files-found: error
+          retention-days: 30
