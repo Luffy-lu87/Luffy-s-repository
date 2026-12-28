@@ -5,3 +5,5 @@ ortools==9.11.4210
 pillow==11.0.0
 pytesseract==0.3.13
 pyinstaller==6.11.1
+
+# Rebuild after packaging workflow fix
