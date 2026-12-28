@@ -89,3 +89,5 @@ elif page=="结果导出":
     if str(r.get(role,"")).strip():rows.append({"裁判员":r[role],"岗位":role,"场序":r.get("match_no")})
   if rows:
    stats=pd.DataFrame(rows).groupby(["裁判员","岗位"]).size().unstack(fill_value=0);stats["总场次"]=stats.sum(axis=1);st.dataframe(stats);st.download_button("下载工作量统计",xlsx(stats.reset_index(),"统计"),"裁判员工作量.xlsx")
+
+# Trigger Windows x64 portable build workflow.
