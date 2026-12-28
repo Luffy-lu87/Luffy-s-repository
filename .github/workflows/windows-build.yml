@@ -25,7 +25,14 @@ jobs:
         run: python -m compileall -q app.py engine.py importer.py launcher.py
       - name: Build EXE
         shell: cmd
-        run: pyinstaller --noconfirm --clean --onedir --windowed --name "篮球裁判员智能编排系统" launcher.py --add-data "app.py;." --collect-all streamlit --collect-all ortools --collect-all pandas --collect-all numpy --collect-all openpyxl --collect-all PIL --collect-all pytesseract
+        run: pyinstaller --noconfirm --clean --onedir --windowed --name "篮球裁判员智能编排系统" launcher.py --add-data "app.py;." --add-data "engine.py;." --add-data "importer.py;." --collect-all streamlit --collect-all ortools --collect-all pandas --collect-all numpy --collect-all openpyxl --collect-all PIL --collect-all pytesseract
+      - name: Verify packaged application modules
+        shell: pwsh
+        run: |
+          $out = "dist/篮球裁判员智能编排系统"
+          foreach ($file in @("app.py","engine.py","importer.py","篮球裁判员智能编排系统.exe")) {
+            if (!(Test-Path "$out/$file")) { throw "Missing packaged file: $file" }
+          }
       - name: Add instructions and package
         shell: pwsh
         run: |
