@@ -11,6 +11,6 @@ def main():
     app=resource_path("app.py")
     threading.Thread(target=lambda:(time.sleep(3),webbrowser.open(f"http://127.0.0.1:{PORT}")),daemon=True).start()
     from streamlit.web import cli
-    sys.argv=["streamlit","run",str(app),"--server.headless=true",f"--server.port={PORT}","--server.address=127.0.0.1","--browser.gatherUsageStats=false","--server.fileWatcherType=none"]
+    sys.argv=["streamlit","run",str(app),"--global.developmentMode=false","--server.headless=true",f"--server.port={PORT}","--server.address=127.0.0.1","--browser.gatherUsageStats=false","--server.fileWatcherType=none"]
     cli.main()
 if __name__=="__main__": main()
