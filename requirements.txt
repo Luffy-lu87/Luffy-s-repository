@@ -7,3 +7,5 @@ pytesseract==0.3.13
 pyinstaller==6.11.1
 
 # Rebuild after packaging workflow fix
+
+# Rebuild with corrected PyInstaller runtime checks
